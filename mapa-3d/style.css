@@ -1,0 +1,126 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #eef2f7;
+  color: #1e293b;
+}
+
+#canvas-container {
+  position: fixed;
+  inset: 0;
+  cursor: default;
+}
+
+#canvas-container canvas {
+  display: block;
+}
+
+/* ── Label flutuante no topo do bloco ── */
+.building-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.building-label__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.building-label__title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: 0.01em;
+}
+
+.building-label__subtitle {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+/* ── Andares na lateral ── */
+.floor-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* ── Marcadores do mapa ── */
+.map-marker {
+  pointer-events: none;
+  user-select: none;
+  text-align: center;
+}
+
+.map-marker__text {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.map-marker--fluxo .map-marker__text {
+  background: rgba(30, 30, 30, 0.85);
+}
+
+.map-marker--aqui .map-marker__text {
+  background: #2563eb;
+}
+
+.map-marker--entrada .map-marker__text {
+  background: #16a34a;
+}
+
+/* ── Tooltip de hover ── */
+.building-tooltip {
+  position: fixed;
+  z-index: 100;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  background: rgba(20, 20, 30, 0.92);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -120%);
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.building-tooltip.visible {
+  opacity: 1;
+}
